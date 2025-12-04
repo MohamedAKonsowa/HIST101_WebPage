@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trade, Travel, and Cultural Exchange</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: rgba(255,255,255,0.05);
+      --card: rgba(15,23,42,0.82);
+      --ink: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #7dd3fc;
+      --accent-2: #a78bfa;
+      --glow: 0 12px 35px rgba(124, 191, 255, 0.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.08), transparent 30%),
+                  radial-gradient(circle at 80% 0%, rgba(167, 139, 250, 0.12), transparent 28%),
+                  #0b1020;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(125,211,252,0.25), rgba(167,139,250,0.25), rgba(125,211,252,0.2));
+      color: #fff;
+      padding: 64px 20px 80px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px);
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 15% 25%, rgba(125, 211, 252, 0.22), transparent 32%),
+                  radial-gradient(circle at 80% 15%, rgba(167, 139, 250, 0.28), transparent 32%);
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    header h1 { margin: 0 0 12px; font-size: 32px; letter-spacing: 0.3px; position: relative; z-index: 1; }
+    header p { margin: 6px 0; font-size: 16px; color: #e5edff; position: relative; z-index: 1; }
+    main { max-width: 1180px; margin: -20px auto 80px; padding: 0 18px; }
+    .grid-hero { display: grid; grid-template-columns: 1fr 360px; gap: 20px; align-items: stretch; }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 22px 22px 26px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+      transform: translateY(14px);
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      margin-bottom: 28px;
+    }
+    .card.visible { opacity: 1; transform: translateY(0); }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 18% 18%, rgba(125,211,252,0.05), transparent 42%),
+                  radial-gradient(circle at 85% 10%, rgba(167,139,250,0.06), transparent 40%);
+      pointer-events: none;
+    }
+    h2 { margin: 0 0 12px; font-size: 22px; color: #e0f2fe; }
+    h3 { margin: 14px 0 8px; font-size: 17px; color: #f3f4f6; }
+    p { margin: 6px 0; color: var(--muted); }
+    .mini { color: var(--muted); font-size: 14px; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .button {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+    }
+    .button:hover { transform: translateY(-1px); border-color: var(--accent); background: rgba(255,255,255,0.1); }
+    .button.primary { background: linear-gradient(135deg, #7dd3fc, #a78bfa); color: #0b1224; border: none; box-shadow: var(--glow); font-weight: 700; }
+    .evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 14px; }
+    .evidence-card {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #0d1426;
+      box-shadow: 0 16px 34px rgba(0,0,0,0.35);
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bullet { margin: 8px 0; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); }
+    .bullet strong { display: block; color: #e5e7eb; margin-bottom: 4px; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      position: sticky;
+      top: 90px;
+      height: fit-content;
+      margin-bottom: 28px;
+    }
+    .panel h3 { margin-top: 0; color: #e5e7eb; }
+    .meta { display: grid; grid-template-columns: 1fr; gap: 10px; color: var(--muted); font-size: 14px; }
+    .meta div { padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); }
+    .list { margin: 0; padding-left: 16px; color: var(--muted); }
+    .list li { margin: 6px 0; }
+    .top-btn { position: fixed; right: 18px; bottom: 18px; background: linear-gradient(135deg, #7dd3fc, #a78bfa); color: #0b1224; border: none; border-radius: 12px; padding: 10px 12px; box-shadow: var(--glow); cursor: pointer; display: none; font-weight: 700; }
+    .top-btn.show { display: inline-flex; align-items: center; gap: 6px; }
+    @media (max-width: 980px) { .grid-hero { grid-template-columns: 1fr; } .panel { position: relative; top: 0; } }
+    @media (max-width: 640px) { header h1 { font-size: 26px; } }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <h1>Trade, Travel, and Cultural Exchange Across Regions</h1>
+    <p>Connecting Africa, the Mediterranean, and the Islamic world from antiquity through the medieval era.</p>
+    <p class="mini">Student: Mohamed Konsowa - HIST 101 - University of Louisville - Dec 4, 2025</p>
+  </header>
+
+  <main>
+    <div class="grid-hero">
+      <section class="card" id="intro" data-section>
+        <h2>Big Idea</h2>
+        <p>Long-distance routes linked Africa, the Mediterranean, and the Islamic world for over a millennium. Goods, knowledge, and faith traveled with merchants and travelers, creating blended cultures and new centers of power.</p>
+        <p><strong>Thesis:</strong> Trade and travel forged durable connections that reshaped economies, identities, and beliefs across these regions from antiquity to the medieval period.</p>
+        <div class="cta-row">
+          <button class="button primary" data-jump="evidence">See the Evidence</button>
+          <button class="button" data-jump="argument">Read the Argument</button>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Project details">
+        <h3>Project Snapshot</h3>
+        <div class="meta">
+          <div><strong>Course</strong><br>History 101 (DE), Fall 2025</div>
+          <div><strong>Instructor</strong><br>Dr. Devlin</div>
+          <div><strong>Theme</strong><br>Contact and Exchange</div>
+          <div><strong>Format</strong><br>Web report</div>
+        </div>
+        <h3 style="margin-top:14px;">Timeline</h3>
+        <ul class="list">
+          <li>5th c. BCE: Afro-Mediterranean trade</li>
+          <li>10th c. CE: Indian Ocean commerce</li>
+          <li>Medieval: Silk Road cultural blend</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="card" id="evidence" data-section>
+      <h2>Evidence Highlights</h2>
+      <p class="mini">Three primary sources spanning a thousand years of contact.</p>
+      <div class="evidence-grid">
+        <div class="evidence-card">
+          <h3>Herodotus on Carthaginian Trade</h3>
+          <p>Silent barter and mapped routes show organized exchange between Carthage and Meroe, proving early Afro-Mediterranean interdependence.</p>
+          <div class="bullet"><strong>Why it matters</strong> Establishes that Africa was central to ancient long-distance commerce.</div>
+          <p class="mini">5th c. BCE - Mediterranean and Africa - Citation: Herodotus, Ch. 5, 5.5.3</p>
+        </div>
+        <div class="evidence-card">
+          <h3>Arab Description of the Swahili Coast</h3>
+          <p>Describes busy ports, dhows, and mosques. Shows trade-driven cultural and religious exchange along the Indian Ocean.</p>
+          <div class="bullet"><strong>Why it matters</strong> Shows Islam and commerce spreading together through maritime networks.</div>
+          <p class="mini">10th c. CE - Islamic World and East Africa - Citation: Ch. 5, 5.7.3</p>
+        </div>
+        <div class="evidence-card">
+          <h3>Silk Road: East Meets East</h3>
+          <p>Hybrid textiles and metalwork signal how aesthetics traveled with merchants, creating mixed visual identities.</p>
+          <div class="bullet"><strong>Why it matters</strong> Proof that culture blended through exchange, not just goods.</div>
+          <p class="mini">Medieval - Asia and Silk Road - Citation: Ch. 9, 9.3.1</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="argument" data-section>
+      <h2>Argument</h2>
+      <p>Across a thousand years, trade and travel knitted together Africa, the Mediterranean, and the Islamic world. Merchants carried commodities, but also language, faith, and fashion. These flows built cosmopolitan ports and reshaped power.</p>
+      <div class="bullet"><strong>Continuity</strong> Early barter routes set pathways later amplified by Islamic maritime trade.</div>
+      <div class="bullet"><strong>Change</strong> From silent trade to mosque-lined harbors to hybrid art, the mechanisms evolved while interdependence deepened.</div>
+      <div class="bullet"><strong>Impact</strong> Economies grew, port cities thrived, and cultural identities blended visibly in dress, architecture, and worship spaces.</div>
+    </section>
+
+    <section class="card" id="refs" data-section>
+      <h2>References</h2>
+      <ul class="list">
+        <li>Herodotus. On Carthaginian Trade and the City of Meroe. Chapter 5, 5.5.3.</li>
+        <li>A Tenth-Century Arab Description of the East Coast of Africa. Chapter 5, 5.7.3.</li>
+        <li>The East Meets the East. Chapter 9, 9.3.1.</li>
+      </ul>
+    </section>
+  </main>
+
+  <button class="top-btn" id="backToTop">Top</button>
+
+  <script>
+    const cards = document.querySelectorAll('[data-section]');
+    const backToTop = document.getElementById('backToTop');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => observer.observe(card));
+
+    document.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.jump) || document.body;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('show', window.scrollY > 320);
+    });
+
+    backToTop.addEventListener('click', () => {
+      document.body.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>
